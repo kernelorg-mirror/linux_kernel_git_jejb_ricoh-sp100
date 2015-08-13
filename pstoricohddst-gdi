@@ -40,6 +40,12 @@ function output_page() {
     # /1 causes bc to round to the nearest integer because scale=0
     ##
     dots=$(echo "(${x[0]}*${x[1]}*(1-${x[2]}))/1"|bc)
+    ##
+    # FIX: toner cartridge runs out way too fast with this dots
+    #      calculation above and once it decides it's empty, you
+    #      can't force it to print.  So set dots to an artificially 
+    #      low number
+    dots=$(echo "$dots/10"|bc)
 
     # Flushing page header
     cat <<EOF
